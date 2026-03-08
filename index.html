@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Для Каті</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b0f2b;
+color:white;
+font-family:Arial;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+.container{
+position:relative;
+z-index:2;
+max-width:600px;
+}
+
+h1{
+font-size:50px;
+letter-spacing:2px;
+animation: glow 2s infinite alternate;
+}
+
+p{
+font-size:22px;
+line-height:1.6;
+opacity:0;
+animation: fade 3s forwards;
+animation-delay:2s;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#0b0f2b;
+cursor:pointer;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #fff }
+to{ text-shadow:0 0 30px #8ab4ff }
+}
+
+@keyframes fade{
+to{opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<h1>Катя ✨</h1>
+
+<p>
+З 8 березня, моя зірочка.<br><br>
+
+Ти для мене як ця нічне небо —
+красива, особлива і єдина.<br><br>
+
+Дякую за всі моменти,
+які ми пережили разом.<br><br>
+
+Я дуже тебе люблю ❤️
+</p>
+
+</div>
+
+<script>
+
+let canvas=document.getElementById("stars");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<150;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+s.y+=0.2;
+
+if(s.y>canvas.height){
+s.y=0;
+}
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
